@@ -1,21 +1,75 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maria's Municipal Library</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <h1>Maria's Municipal Library</h1>
-    <h2>Read. Learn. Connect.</h2>
+    <!-- Header and navigation -->
+    <header>
+        <h1>Maria's Municipal Library</h1>
 
-    <p>Welcome to our municipal library.</p>
+        <nav>
+            <a href="index.php">Home</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <?php
-        echo "Our library website is under development.";
-    ?>
+    <main>
+
+        <!-- Hero section -->
+        <section class="hero">
+            <h2>Read. Learn. Connect.</h2>
+
+            <p>Discover a world of knowledge, inspiration and community.</p>
+
+            <a href="register.php">Register</a>
+            <a href="login.php">Login</a>
+        </section>
+
+<!-- Library information -->
+<section id="about" class="features">
+    <h2>Discover our library</h2>
+
+    <div class="features-container">
+
+        <article class="feature-card">
+            <h3>Book Collection</h3>
+            <p>Explore our collection of books and resources.</p>
+        </article>
+
+        <article class="feature-card">
+            <h3>Membership</h3>
+            <p>Become a member of our municipal library.</p>
+        </article>
+
+        <article class="feature-card">
+            <h3>Opening Hours</h3>
+            <p>Plan your next visit to our library.</p>
+        </article>
+
+    </div>
+</section>
+        <!-- Location and contact -->
+        <section id="contact">
+            <h2>Visit us</h2>
+            <p>Find our library and get in touch with us.</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <?php echo date("Y"); ?> Maria's Municipal Library.</p>
+    </footer>
 
 </body>
+
 </html>

@@ -1,0 +1,136 @@
+
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #F5F3EE;
+    color: #333333;
+}
+
+/* Header */
+header {
+    background-color: #243D35;
+    color: white;
+    padding: 25px 40px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* Navigation menu */
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 25px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+/* Hero section */
+.hero {
+    background-color: #E8E4D9;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h2 {
+    font-size: 42px;
+    color: #243D35;
+    margin: 0 0 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Hero buttons */
+.hero a {
+    display: inline-block;
+    background-color: #243D35;
+    color: white;
+    padding: 12px 30px;
+    margin: 5px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.hero a:hover {
+    background-color: #36594D;
+}
+/* Library features section */
+.features {
+    padding: 50px 40px;
+    text-align: center;
+}
+
+.features h2 {
+    color: #243D35;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+/* Feature cards layout */
+.features-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+/* Individual feature card */
+.feature-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 200px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card h3 {
+    color: #243D35;
+}
+
+.feature-card p {
+    line-height: 1.6;
+}
+/* Contact section */
+
+#contact {
+    background-color: #e6e4d9;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+#contact h2 {
+    color: #203b32;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+#contact p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+/* Footer */
+
+footer {
+    background-color: #203b32;
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 20px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
