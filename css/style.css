@@ -220,3 +220,24 @@ footer p {
 .register-container a:hover {
     text-decoration: underline;
 }
+/* Form feedback messages */
+
+.error-message {
+    background-color: #f8e4e4;
+    color: #842029;
+    border: 1px solid #e5b5b5;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.success-message {
+    background-color: #e4efe6;
+    color: #203b32;
+    border: 1px solid #b5cdb9;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
