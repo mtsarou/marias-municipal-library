@@ -38,9 +38,9 @@ nav a:hover {
 .hero {
     background-color: #E8E4D9;
     background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("../pictures/library-hero.jpg");
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     text-align: center;
     padding: 80px 20px;
 }
@@ -58,7 +58,9 @@ background-repeat: no-repeat;
 }
 
 /* Hero buttons */
-.hero a {
+
+.hero a,
+.hero .logout-button {
     display: inline-block;
     background-color: #243D35;
     color: white;
@@ -68,8 +70,21 @@ background-repeat: no-repeat;
     border-radius: 5px;
 }
 
-.hero a:hover {
+.hero a:hover,
+.hero .logout-button:hover {
     background-color: #36594D;
+}
+/* Logout form */
+.hero .logout-form {
+    display: inline-block;
+    margin: 0;
+}
+
+/* Logout button */
+.hero .logout-button {
+    border: none;
+    font: inherit;
+    cursor: pointer;
 }
 /* Library features section */
 .features {
@@ -84,6 +99,7 @@ background-repeat: no-repeat;
 }
 
 /* Feature cards layout */
+
 .features-container {
     display: flex;
     justify-content: center;

@@ -1,4 +1,17 @@
 
+<?php
+// Start session
+session_start();
+
+// Check if user is logged in
+$is_logged_in = isset($_SESSION["user_id"]);
+
+// Generate CSRF token for logout
+if ($is_logged_in && empty($_SESSION["csrf_token"])) {
+    $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -26,37 +39,67 @@
 
         <!-- Hero section -->
         <section class="hero">
-            <h2>Read. Learn. Connect.</h2>
+
+            <?php if ($is_logged_in): ?>
+
+                <h2>Welcome, <?php echo htmlspecialchars(
+                    $_SESSION["first_name"], ENT_QUOTES, "UTF-8"
+                ); ?>!</h2>
+
+            <?php else: ?>
+
+                <h2>Read. Learn. Connect.</h2>
+
+            <?php endif; ?>
 
             <p>Discover a world of knowledge, inspiration and community.</p>
 
-            <a href="register.php">Register</a>
-            <a href="login.php">Login</a>
+            <?php if ($is_logged_in): ?>
+
+                <form method="POST" action="logout.php" class="logout-form">
+
+                    <input type="hidden" name="csrf_token"
+                        value="<?php echo htmlspecialchars(
+                            $_SESSION["csrf_token"], ENT_QUOTES, "UTF-8"
+                        ); ?>">
+
+                    <button type="submit" class="logout-button">Logout</button>
+
+                </form>
+
+            <?php else: ?>
+
+                <a href="register.php">Register</a>
+                <a href="login.php">Login</a>
+
+            <?php endif; ?>
+
         </section>
 
-<!-- Library information -->
-<section id="about" class="features">
-    <h2>Discover our library</h2>
+        <!-- Library information -->
+        <section id="about" class="features">
+            <h2>Discover our library</h2>
 
-    <div class="features-container">
+            <div class="features-container">
 
-        <article class="feature-card">
-            <h3>Book Collection</h3>
-            <p>Explore our collection of books and resources.</p>
-        </article>
+                <article class="feature-card">
+                    <h3>Book Collection</h3>
+                    <p>Explore our collection of books and resources.</p>
+                </article>
 
-        <article class="feature-card">
-            <h3>Membership</h3>
-            <p>Become a member of our municipal library.</p>
-        </article>
+                <article class="feature-card">
+                    <h3>Membership</h3>
+                    <p>Become a member of our municipal library.</p>
+                </article>
 
-        <article class="feature-card">
-            <h3>Opening Hours</h3>
-            <p>Plan your next visit to our library.</p>
-        </article>
+                <article class="feature-card">
+                    <h3>Opening Hours</h3>
+                    <p>Plan your next visit to our library.</p>
+                </article>
 
-    </div>
-</section>
+            </div>
+        </section>
+
         <!-- Location and contact -->
         <section id="contact">
             <h2>Visit us</h2>
