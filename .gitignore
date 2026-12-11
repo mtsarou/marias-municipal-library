@@ -1,1 +1,3 @@
 .DS_Store
+# Private registration codes
+/config/registration_codes.php
