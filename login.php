@@ -67,9 +67,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $_SESSION["role_id"] = $user["role_id"];
                 $_SESSION["role_name"] = $user["role_name"];
 
-                // Redirect user to homepage
-                header("Location: index.php");
-                exit;
+                /// Redirect user according to their role
+                if ($user["role_name"] === "member") {
+                    header("Location: member_dashboard.php");
+                } elseif ($user["role_name"] === "librarian") {
+                    header("Location: librarian_dashboard.php");
+                } else {
+                    header("Location: index.php");
+                }
 
             } else {
                 $error = "Invalid username or password.";

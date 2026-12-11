@@ -55,6 +55,11 @@ if ($is_logged_in && empty($_SESSION["csrf_token"])) {
             <p>Discover a world of knowledge, inspiration and community.</p>
 
             <?php if ($is_logged_in): ?>
+                <?php if ($_SESSION["role_name"] === "member"): ?>
+                    <a href="member_dashboard.php">My Dashboard</a>
+                <?php elseif ($_SESSION["role_name"] === "librarian"): ?>
+                    <a href="librarian_dashboard.php">My Dashboard</a>
+                <?php endif; ?>
 
                 <form method="POST" action="logout.php" class="logout-form">
 
