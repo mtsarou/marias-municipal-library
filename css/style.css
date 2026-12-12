@@ -364,3 +364,79 @@ footer p {
         font-size: 24px;
     }
 }
+/* Library introduction */
+.library-intro {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+    color: #555555;
+    text-align: center;
+}
+
+/* Contact section layout */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+/* Contact and map cards */
+.contact-details,
+.map-container {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-top: 4px solid #243D35;
+    border-radius: 8px;
+    padding: 25px;
+    min-width: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.contact-details h3,
+.map-container h3 {
+    color: #243D35;
+    margin-bottom: 20px;
+}
+
+.contact-details p {
+    color: #555555;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* Interactive library map */
+#library-map {
+    width: 100%;
+    height: 350px;
+    border-radius: 6px;
+    background-color: #e4efe6;
+}
+
+/* Educational prototype note */
+.prototype-note {
+    font-size: 13px;
+    color: #666666;
+    font-style: italic;
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* Responsive contact section */
+@media (max-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-details,
+    .map-container {
+        padding: 20px;
+    }
+
+    #library-map {
+        height: 280px;
+    }
+}
