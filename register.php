@@ -1,11 +1,12 @@
 
 <?php
+
 // Start session
 session_start();
 
 // Redirect already authenticated users
 if (isset($_SESSION["user_id"])) {
-    header("Location: index.php");
+    header("Location: dashboard.php");
     exit;
 }
 
@@ -20,12 +21,11 @@ $error = "";
 $success = "";
 
 // Initialize form fields
-
- $username = "";
- $first_name = "";
- $last_name = "";
- $email = "";
- $role = "";
+$username = "";
+$first_name = "";
+$last_name = "";
+$email = "";
+$role = "";
 
 // Check if the registration form has been submitted
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -41,24 +41,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $registration_code = $_POST["registration_code"] ?? "";
 
     // Validate form data
-    
-         if ($username === "" || empty($first_name) ||
-        empty($last_name) || empty($email) ||
+    if ($username === "" || $first_name === "" ||
+        $last_name === "" || $email === "" ||
         $password === "" || $confirm_password === "" ||
         $role === "" || $registration_code === "") {
 
         $error = "Please fill in all fields.";
 
-} elseif (!in_array($role, ["member", "librarian"], true)) {
+    } elseif (!in_array($role, ["member", "librarian"], true)) {
 
         $error = "Please select a valid role.";
 
     } elseif ($registration_code !== $registration_codes[$role]) {
+
         $error = "Invalid registration code for the selected role.";
 
     } elseif (!preg_match('/^[a-zA-Z0-9_]{3,50}$/', $username)) {
 
         $error = "Username must be 3-50 characters long and contain only letters, numbers or underscores.";
+
     } elseif (mb_strlen($first_name, "UTF-8") > 100 ||
               mb_strlen($last_name, "UTF-8") > 100) {
 
@@ -74,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } elseif (strlen($password) < 8) {
 
-        $error = "Password must be at least 8 characters long.";
+        $error = "Password must be at least 8 bytes long.";
 
     } elseif (strlen($password) > 72) {
 
@@ -87,7 +88,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
 
         // Check if email already exists
-        $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $stmt = $conn->prepare(
+            "SELECT id FROM users WHERE email = ?"
+        );
+
         $stmt->bind_param("s", $email);
         $stmt->execute();
         $stmt->store_result();
@@ -101,7 +105,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         // Check if username already exists
         if ($error === "") {
 
-            $stmt = $conn->prepare("SELECT id FROM users WHERE username = ?");
+            $stmt = $conn->prepare(
+                "SELECT id FROM users WHERE username = ?"
+            );
+
             $stmt->bind_param("s", $username);
             $stmt->execute();
             $stmt->store_result();
@@ -113,42 +120,44 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $stmt->close();
         }
 
-        
-// Retrieve role ID from the database
-if ($error === "") {
+        // Retrieve role ID from the database
+        if ($error === "") {
 
-    $stmt = $conn->prepare(
-        "SELECT role_id FROM roles WHERE role_name = ?"
-    );
+            $stmt = $conn->prepare(
+                "SELECT role_id FROM roles WHERE role_name = ?"
+            );
 
-    $stmt->bind_param("s", $role);
-    $stmt->execute();
+            $stmt->bind_param("s", $role);
+            $stmt->execute();
 
-    $result = $stmt->get_result();
+            $result = $stmt->get_result();
 
-    if ($result->num_rows === 1) {
+            if ($result->num_rows === 1) {
 
-        $role_data = $result->fetch_assoc();
-        $role_id = $role_data["role_id"];
+                $role_data = $result->fetch_assoc();
+                $role_id = $role_data["role_id"];
 
-    } else {
+            } else {
 
-        $error = "Invalid user role.";
+                $error = "Invalid user role.";
 
-    }
+            }
 
-    $stmt->close();
-}
-
+            $stmt->close();
+        }
 
         // Hash password if no errors exist
         if ($error === "") {
 
-            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            $hashed_password = password_hash(
+                $password,
+                PASSWORD_DEFAULT
+            );
 
             // Insert new user into the database
             $stmt = $conn->prepare(
-                "INSERT INTO users (username, first_name, last_name, email, password, role_id)
+                "INSERT INTO users
+                (username, first_name, last_name, email, password, role_id)
                 VALUES (?, ?, ?, ?, ?, ?)"
             );
 
@@ -163,6 +172,7 @@ if ($error === "") {
             );
 
             try {
+
                 if ($stmt->execute()) {
 
                     $success = "Registration successful! You can now log in.";
@@ -198,7 +208,9 @@ if ($error === "") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Register | Maria's Municipal Library</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -207,6 +219,7 @@ if ($error === "") {
     <!-- Header and navigation -->
     <header>
         <h1>Maria's Municipal Library</h1>
+
         <nav>
             <a href="index.php">Home</a>
         </nav>
@@ -219,52 +232,75 @@ if ($error === "") {
             <div class="register-container">
 
                 <h2>Create an account</h2>
-                <p>Become a member of our municipal library.</p>
+                <p>Create your municipal library account.</p>
 
-                <!-- Display error message -->
+                <!-- Display PHP error message -->
                 <?php if ($error !== ""): ?>
-                    <div class="error-message">
-                        <?php echo htmlspecialchars($error, ENT_QUOTES, "UTF-8"); ?>
+                    <div class="error-message" role="alert">
+                        <?php echo htmlspecialchars(
+                            $error, ENT_QUOTES, "UTF-8"
+                        ); ?>
                     </div>
                 <?php endif; ?>
 
                 <!-- Display success message -->
                 <?php if ($success !== ""): ?>
-                    <div class="success-message">
-                        <?php echo htmlspecialchars($success, ENT_QUOTES, "UTF-8"); ?>
+                    <div class="success-message" role="status">
+                        <?php echo htmlspecialchars(
+                            $success, ENT_QUOTES, "UTF-8"
+                        ); ?>
                     </div>
                 <?php endif; ?>
 
-                <form method="POST">
+                <!-- JavaScript validation message -->
+                <div id="js-error" class="error-message"
+                     role="alert" hidden></div>
+
+                <form id="register-form" method="POST">
+
                     <label for="username">Username</label>
                     <input type="text" id="username" name="username"
-                       maxlength="50"
-                       value="<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>"
-                       required>
+                        maxlength="50"
+                        value="<?php echo htmlspecialchars(
+                            $username, ENT_QUOTES, "UTF-8"
+                        ); ?>"
+                        required>
 
                     <label for="first_name">First Name</label>
                     <input type="text" id="first_name" name="first_name"
-                        value="<?php echo htmlspecialchars($first_name, ENT_QUOTES, 'UTF-8'); ?>"
+                        maxlength="100"
+                        value="<?php echo htmlspecialchars(
+                            $first_name, ENT_QUOTES, "UTF-8"
+                        ); ?>"
                         required>
 
                     <label for="last_name">Last Name</label>
                     <input type="text" id="last_name" name="last_name"
-                        value="<?php echo htmlspecialchars($last_name, ENT_QUOTES, 'UTF-8'); ?>"
+                        maxlength="100"
+                        value="<?php echo htmlspecialchars(
+                            $last_name, ENT_QUOTES, "UTF-8"
+                        ); ?>"
                         required>
 
                     <label for="email">Email Address</label>
                     <input type="email" id="email" name="email"
-                        value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>"
+                        maxlength="255"
+                        value="<?php echo htmlspecialchars(
+                            $email, ENT_QUOTES, "UTF-8"
+                        ); ?>"
                         required>
 
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" id="password"
+                        name="password" required>
 
                     <label for="confirm_password">Confirm Password</label>
-                    <input type="password" id="confirm_password" name="confirm_password" required>
+                    <input type="password" id="confirm_password"
+                        name="confirm_password" required>
 
                     <label for="role">Role</label>
                     <select id="role" name="role" required>
+
                         <option value="">Select your role</option>
 
                         <option value="member"
@@ -276,10 +312,12 @@ if ($error === "") {
                             <?php if ($role === "librarian") echo "selected"; ?>>
                             Librarian
                         </option>
+
                     </select>
+
                     <label for="registration_code">Registration Code</label>
                     <input type="password" id="registration_code"
-                           name="registration_code" required>
+                        name="registration_code" required>
 
                     <button type="submit">Register</button>
 
@@ -296,8 +334,11 @@ if ($error === "") {
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Maria's Municipal Library.</p>
+        <p>&copy; <?php echo date("Y"); ?> Maria's Municipal Library.</p>
     </footer>
+
+    <!-- Form validation JavaScript -->
+    <script src="js/validation.js"></script>
 
 </body>
 </html>

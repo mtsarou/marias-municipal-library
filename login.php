@@ -28,9 +28,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // Validate form data
     if ($email === "" || $password === "") {
+
         $error = "Please fill in all fields.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+    } elseif (mb_strlen($email, "UTF-8") > 255 ||
+              !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
         $error = "Please enter a valid email address.";
+
     } else {
 
         // Find user by email and retrieve user role
@@ -51,6 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // Check if user exists
         if ($result->num_rows === 1) {
+
             $user = $result->fetch_assoc();
 
             // Verify password
@@ -75,11 +81,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 exit;
 
             } else {
+
                 $error = "Invalid email or password.";
+
             }
 
         } else {
+
             $error = "Invalid email or password.";
+
         }
 
         $stmt->close();
@@ -93,7 +103,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | Maria's Municipal Library</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -102,6 +114,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <!-- Header and navigation -->
     <header>
         <h1>Maria's Municipal Library</h1>
+
         <nav>
             <a href="index.php">Home</a>
         </nav>
@@ -116,23 +129,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <h2>Welcome back</h2>
                 <p>Login to your library account.</p>
 
-                <!-- Display error message -->
+                <!-- Display PHP error message -->
                 <?php if ($error !== ""): ?>
-                    <div class="error-message">
-                        <?php echo htmlspecialchars($error, ENT_QUOTES, "UTF-8"); ?>
+                    <div class="error-message" role="alert">
+                        <?php echo htmlspecialchars(
+                            $error, ENT_QUOTES, "UTF-8"
+                        ); ?>
                     </div>
                 <?php endif; ?>
 
-                <form method="POST">
+                <!-- JavaScript validation message -->
+                <div id="js-error" class="error-message"
+                     role="alert" hidden></div>
+
+                <form id="login-form" method="POST">
 
                     <label for="email">Email</label>
                     <input type="email" id="email" name="email"
                         maxlength="255"
-                        value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>"
+                        value="<?php echo htmlspecialchars(
+                            $email, ENT_QUOTES, "UTF-8"
+                        ); ?>"
                         required>
 
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" id="password"
+                        name="password" required>
 
                     <button type="submit">Login</button>
 
@@ -151,6 +173,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <footer>
         <p>&copy; <?php echo date("Y"); ?> Maria's Municipal Library.</p>
     </footer>
+
+    <!-- Form validation JavaScript -->
+    <script src="js/validation.js"></script>
 
 </body>
 </html>
