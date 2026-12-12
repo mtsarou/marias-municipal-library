@@ -1,31 +1,32 @@
-## Registration Code Configuration
+# Maria's Municipal Library
 
-The system uses separate registration codes for Members
-and Librarians to control role-based registration.
+A web application developed for the CN5006
+Web & Mobile Applications Development module.
 
-For security reasons, the actual registration code
-configuration file is excluded from version control.
+## Technologies
 
-### Setup Instructions
+- HTML
+- CSS
+- JavaScript
+- PHP
+- MariaDB
+- Leaflet.js
 
-1. Copy `config/registration_codes.example.php` to
-   `config/registration_codes.php`.
+## Setup Instructions
 
-2. Generate a registration code and its hash using PHP:
+1. Place the prototype folder inside the XAMPP htdocs folder.
+2. Start Apache and MySQL in XAMPP.
+3. Create a database named municipal_library in phpMyAdmin.
+4. Import the database/municipal_library.sql file.
+5. Check the database connection settings in config/db.php.
+6. Open http://localhost/prototype/ in your browser.
 
-   ```bash
-   php -r '$code = bin2hex(random_bytes(16)); echo "Code: " . $code . PHP_EOL; echo "Hash: " . password_hash($code, PASSWORD_DEFAULT) . PHP_EOL;'
-   ```
+## User Roles and Registration Codes
 
-3. Run the command twice to generate separate codes
-   for the Member and Librarian roles.
+- Member: MEMB2026
+- Librarian: LIBR2026
 
-4. Replace the corresponding hash placeholders in
-   `config/registration_codes.php`.
+## Project Information
 
-5. Store the generated registration codes securely.
-
-6. Use the appropriate registration code when
-   registering a new user.
-
-The registration codes must not be committed to GitHub.
+This website is an educational prototype.
+Library services and contact details are fictional.

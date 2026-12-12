@@ -12,12 +12,8 @@ if (isset($_SESSION["user_id"])) {
 // Include database connection
 require_once __DIR__ . '/config/db.php';
 
-// Load registration code hashes
-$config_path = __DIR__ . '/config/registration_codes.php';
-
-$registration_codes = file_exists($config_path)
-    ? require $config_path
-    : [];
+// Load registration codes
+$registration_codes = require __DIR__ . '/config/registration_codes.php';
 
 // Initialize messages
 $error = "";
@@ -57,11 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $error = "Please select a valid role.";
 
-    } elseif (!is_string($registration_code) ||
-          strlen($registration_code) !== 32 ||
-          !isset($registration_codes[$role]) ||
-          !password_verify($registration_code, $registration_codes[$role])) {
-
+    } elseif ($registration_code !== $registration_codes[$role]) {
         $error = "Invalid registration code for the selected role.";
 
     } elseif (!preg_match('/^[a-zA-Z0-9_]{3,50}$/', $username)) {
