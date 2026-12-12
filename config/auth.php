@@ -5,7 +5,11 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Require an authenticated user
+/**
+ * Restricts access to authenticated users.
+ *
+ * @return void
+ */
 function require_login() {
     if (!isset($_SESSION["user_id"])) {
         header("Location: login.php");
@@ -13,12 +17,17 @@ function require_login() {
     }
 }
 
-// Require a specific user role
+/**
+ * Restricts access to users with the required role.
+ *
+ * @param string $required_role The required user role.
+ * @return void
+ */
 function require_role($required_role) {
     require_login();
 
     if (($_SESSION["role_name"] ?? "") !== $required_role) {
         http_response_code(403);
-        exit("Access denied. You do not have permission to access this page.");
+        exit("Forbidden Action");
     }
 }

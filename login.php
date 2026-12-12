@@ -1,11 +1,12 @@
 
 <?php
+
 // Start session
 session_start();
 
 // Redirect already authenticated users
 if (isset($_SESSION["user_id"])) {
-    header("Location: index.php");
+    header("Location: dashboard.php");
     exit;
 }
 
@@ -16,33 +17,33 @@ require_once __DIR__ . '/config/db.php';
 $error = "";
 
 // Initialize form fields
-$username = "";
+$email = "";
 
 // Check if the login form has been submitted
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // Retrieve form data
-    $username = trim($_POST["username"] ?? "");
+    $email = trim($_POST["email"] ?? "");
     $password = $_POST["password"] ?? "";
 
     // Validate form data
-    if ($username === "" || $password === "") {
+    if ($email === "" || $password === "") {
         $error = "Please fill in all fields.";
-    } elseif (!preg_match('/^[a-zA-Z0-9_]{3,50}$/', $username)) {
-        $error = "Invalid username or password.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Please enter a valid email address.";
     } else {
 
-        // Find user by username and retrieve user role
+        // Find user by email and retrieve user role
         $stmt = $conn->prepare(
             "SELECT users.id, users.username, users.first_name,
                     users.last_name, users.email, users.password,
                     users.role_id, roles.role_name
             FROM users
             INNER JOIN roles ON users.role_id = roles.role_id
-            WHERE users.username = ?"
+            WHERE users.email = ?"
         );
 
-        $stmt->bind_param("s", $username);
+        $stmt->bind_param("s", $email);
         $stmt->execute();
 
         // Retrieve query result
@@ -67,21 +68,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $_SESSION["role_id"] = $user["role_id"];
                 $_SESSION["role_name"] = $user["role_name"];
 
-                /// Redirect user according to their role
-                if ($user["role_name"] === "member") {
-                    header("Location: member_dashboard.php");
-                } elseif ($user["role_name"] === "librarian") {
-                    header("Location: librarian_dashboard.php");
-                } else {
-                    header("Location: index.php");
-                }
+                $stmt->close();
+
+                // Redirect user to the common dashboard
+                header("Location: dashboard.php");
+                exit;
 
             } else {
-                $error = "Invalid username or password.";
+                $error = "Invalid email or password.";
             }
 
         } else {
-                $error = "Invalid username or password.";
+            $error = "Invalid email or password.";
         }
 
         $stmt->close();
@@ -127,10 +125,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <form method="POST">
 
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username"
-                        maxlength="50"
-                        value="<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>"
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email"
+                        maxlength="255"
+                        value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>"
                         required>
 
                     <label for="password">Password</label>
@@ -151,7 +149,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Maria's Municipal Library.</p>
+        <p>&copy; <?php echo date("Y"); ?> Maria's Municipal Library.</p>
     </footer>
 
 </body>

@@ -1,5 +1,6 @@
 
 <?php
+
 // Start session
 session_start();
 
@@ -20,10 +21,11 @@ if ($is_logged_in && empty($_SESSION["csrf_token"])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maria's Municipal Library</title>
 
-            <!-- Leaflet CSS -->
-        <link rel="stylesheet"
-            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-            <link rel="stylesheet" href="css/style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -59,11 +61,8 @@ if ($is_logged_in && empty($_SESSION["csrf_token"])) {
             <p>Discover a world of knowledge, inspiration and community.</p>
 
             <?php if ($is_logged_in): ?>
-                <?php if ($_SESSION["role_name"] === "member"): ?>
-                    <a href="member_dashboard.php">My Dashboard</a>
-                <?php elseif ($_SESSION["role_name"] === "librarian"): ?>
-                    <a href="librarian_dashboard.php">My Dashboard</a>
-                <?php endif; ?>
+
+                <a href="dashboard.php">My Dashboard</a>
 
                 <form method="POST" action="logout.php" class="logout-form">
 
@@ -86,76 +85,76 @@ if ($is_logged_in && empty($_SESSION["csrf_token"])) {
         </section>
 
         <!-- Library information -->
-<section id="about" class="features">
-    <h2>Discover our library</h2>
+        <section id="about" class="features">
+            <h2>Discover our library</h2>
 
-    <p class="library-intro">
-        Our municipal library is a welcoming space for reading,
-        learning and connecting with the local community.
-        We provide access to books, educational resources
-        and opportunities for lifelong learning.
-    </p>
-
-    <div class="features-container">
-
-        <article class="feature-card">
-            <h3>Book Collection</h3>
-            <p>Explore our collection of books, literature
-                and educational resources for all ages.</p>
-        </article>
-
-        <article class="feature-card">
-            <h3>Membership</h3>
-            <p>Become a member of our municipal library
-                and access our library services.</p>
-        </article>
-
-        <article class="feature-card">
-            <h3>Opening Hours</h3>
-            <p>Monday – Friday: 09:00 – 20:00</p>
-            <p>Saturday: 09:00 – 14:00</p>
-            <p>Sunday: Closed</p>
-        </article>
-
-    </div>
-</section>
-
-<!-- Location and contact -->
-<section id="contact">
-    <h2>Visit us</h2>
-    <p>Find our library and get in touch with us.</p>
-
-    <div class="contact-container">
-
-        <article class="contact-details">
-            <h3>Contact Information</h3>
-
-            <p><strong>Address:</strong><br>
-                74 Sorou Street<br>
-                Marousi, 151 25, Greece
+            <p class="library-intro">
+                Our municipal library is a welcoming space for reading,
+                learning and connecting with the local community.
+                We provide access to books, educational resources
+                and opportunities for lifelong learning.
             </p>
 
-            <p><strong>Telephone:</strong><br>
-                +30 210 XXX XXXX
+            <div class="features-container">
+
+                <article class="feature-card">
+                    <h3>Book Collection</h3>
+                    <p>Explore our collection of books, literature
+                        and educational resources for all ages.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Membership</h3>
+                    <p>Become a member of our municipal library
+                        and access our library services.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Opening Hours</h3>
+                    <p>Monday – Friday: 09:00 – 20:00</p>
+                    <p>Saturday: 09:00 – 14:00</p>
+                    <p>Sunday: Closed</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Location and contact -->
+        <section id="contact">
+            <h2>Visit us</h2>
+            <p>Find our library and get in touch with us.</p>
+
+            <div class="contact-container">
+
+                <article class="contact-details">
+                    <h3>Contact Information</h3>
+
+                    <p><strong>Address:</strong><br>
+                        74 Sorou Street<br>
+                        Marousi, 151 25, Greece
+                    </p>
+
+                    <p><strong>Telephone:</strong><br>
+                        +30 210 XXX XXXX
+                    </p>
+
+                    <p><strong>Email:</strong><br>
+                        info@municipal-library.example
+                    </p>
+                </article>
+
+                <div class="map-container">
+                    <h3>Find us on the map</h3>
+                    <div id="library-map"></div>
+                </div>
+
+            </div>
+
+            <p class="prototype-note">
+                This website is an educational prototype.
+                Library services and contact details are fictional.
             </p>
-
-            <p><strong>Email:</strong><br>
-                info@municipal-library.example
-            </p>
-        </article>
-
-        <div class="map-container">
-            <h3>Find us on the map</h3>
-            <div id="library-map"></div>
-        </div>
-
-    </div>
-
-    <p class="prototype-note">
-        This website is an educational prototype.
-        Library services and contact details are fictional.
-    </p>
-</section>
+        </section>
 
     </main>
 
@@ -165,10 +164,10 @@ if ($is_logged_in && empty($_SESSION["csrf_token"])) {
     </footer>
 
     <!-- Leaflet JavaScript -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<!-- Library map JavaScript -->
-<script src="js/map.js"></script>
+    <!-- Library map JavaScript -->
+    <script src="js/map.js"></script>
 
 </body>
 
